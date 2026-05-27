@@ -1,0 +1,286 @@
+CONFESS APP - COMPLETE FILE STRUCTURE
+=====================================
+
+Root Level (Project Files)
+├── README.md                       # Project overview & quick start
+├── EXPORT_TO_CURSOR.md            # Comprehensive export guide
+├── QUICK_START_CHECKLIST.md       # Step-by-step setup checklist
+├── DEPENDENCIES.md                 # All npm dependencies with install commands
+├── FILE_STRUCTURE.txt              # This file - visual directory map
+├── Attributions.md                 # Third-party credits
+├── figma-prompt.md                 # Original design specifications
+└── guidelines/
+    └── Guidelines.md               # Design and development guidelines
+
+Main Application
+└── App.tsx                         # Main app component with routing & page logic
+                                    # Handles: Navigation, Demon Hours detection, routing
+
+Styles
+└── styles/
+    └── globals.css                 # Tailwind v4 configuration
+                                    # Contains: Brand colors, typography, custom tokens
+
+Components Directory
+└── components/
+    │
+    ├── ─── Main Layout Components ────
+    │
+    ├── app-header.tsx              # Top header bar
+    │                               # Contains: Logo, Search, Filter, Archive icons
+    │
+    ├── bottom-navigation.tsx       # Bottom tab bar (5 tabs)
+    │                               # Tabs: Daily, Calendar, Home, Demon, Profile
+    │
+    ├── ─── Content Components ────
+    │
+    ├── confession-card.tsx         # Individual confession display
+    │                               # Features: Vote buttons, badges, voice player
+    │
+    ├── swipeable-confession-card.tsx # Tinder-like swipe wrapper
+    │                               # Features: Swipe left/right, stacking animation
+    │
+    ├── compose-modal.tsx           # Create confession modal (COMPLEX)
+    │                               # Features: Voice recording, speech-to-text, 
+    │                               # DJ effects, category selection, venue scope
+    │
+    ├── voice-player.tsx            # Voice playback component
+    │                               # Features: Play/pause, waveform, progress bar
+    │
+    ├── ─── Filter & Search ────
+    │
+    ├── category-chips.tsx          # Horizontal scrollable category filter
+    │                               # Categories: Love, Rave, Festival, Hookup, etc.
+    │
+    ├── search-modal.tsx            # Search confessions modal
+    │                               # Features: Search input, category buttons
+    │
+    ├── filter-modal.tsx            # Advanced filter modal
+    │                               # Features: Category, venue scope, sort, date range
+    │
+    ├── ─── Utility Components ────
+    │
+    ├── daily-banner.tsx            # Daily posting limit indicator
+    │                               # Shows: X/3 confessions remaining
+    │
+    ├── streak-pill.tsx             # Streak counter display
+    │                               # Shows: Flame icon + streak number
+    │
+    ├── event-chip.tsx              # Event display for calendar
+    │                               # Shows: Event name, venue, distance
+    │
+    ├── pre-confession-card.tsx     # Scheduled confession display
+    │                               # Shows: Preview of scheduled confession
+    │
+    ├── venue-scope-toggle.tsx      # Inside/Outside venue switcher
+    │                               # Toggle: "Inside the Venue" ↔ "Outside the Venue"
+    │
+    ├── ─── Page Components ────
+    │
+    └── pages/
+        ├── daily-page.tsx          # Daily feed page
+        │                           # Features: Swipeable cards, posting limits
+        │
+        ├── calendar-page.tsx       # Events & pre-confessions page
+        │                           # Features: Calendar, nearby events list
+        │
+        ├── demon-page.tsx          # Demon Hours feed (3-4 AM)
+        │                           # Features: Dark theme, unlimited posting
+        │
+        ├── archive-page.tsx        # Archived confessions page
+        │                           # Features: Past confessions, search
+        │
+        └── profile-page.tsx        # User profile & stats page
+                                    # Features: Stats, streaks, settings
+
+Shadcn UI Components (Pre-built)
+└── components/ui/
+    │
+    ├── ─── Layout Components ────
+    ├── card.tsx                    # Card container with header/content/footer
+    ├── separator.tsx               # Horizontal/vertical divider
+    ├── scroll-area.tsx             # Custom scrollbar container
+    ├── aspect-ratio.tsx            # Maintain aspect ratio wrapper
+    ├── resizable.tsx               # Resizable panels
+    │
+    ├── ─── Form Components ────
+    ├── button.tsx                  # Button with variants
+    ├── input.tsx                   # Text input field
+    ├── textarea.tsx                # Multi-line text input
+    ├── label.tsx                   # Form label
+    ├── checkbox.tsx                # Checkbox input
+    ├── radio-group.tsx             # Radio button group
+    ├── switch.tsx                  # Toggle switch
+    ├── slider.tsx                  # Range slider
+    ├── select.tsx                  # Dropdown select
+    ├── form.tsx                    # Form wrapper with validation
+    ├── input-otp.tsx               # One-time password input
+    │
+    ├── ─── Overlay Components ────
+    ├── dialog.tsx                  # Modal dialog
+    ├── sheet.tsx                   # Slide-in panel (bottom/side)
+    ├── drawer.tsx                  # Drawer (using Vaul)
+    ├── alert-dialog.tsx            # Alert/confirm dialog
+    ├── popover.tsx                 # Popover menu
+    ├── dropdown-menu.tsx           # Dropdown menu
+    ├── context-menu.tsx            # Right-click context menu
+    ├── hover-card.tsx              # Hover preview card
+    ├── tooltip.tsx                 # Tooltip on hover
+    │
+    ├── ─── Navigation Components ────
+    ├── tabs.tsx                    # Tab switcher
+    ├── navigation-menu.tsx         # Top navigation menu
+    ├── menubar.tsx                 # Menu bar (File, Edit, etc.)
+    ├── breadcrumb.tsx              # Breadcrumb navigation
+    ├── pagination.tsx              # Page navigation
+    ├── sidebar.tsx                 # Collapsible sidebar
+    │
+    ├── ─── Feedback Components ────
+    ├── alert.tsx                   # Alert message banner
+    ├── toast.tsx / sonner.tsx      # Toast notifications
+    ├── progress.tsx                # Progress bar
+    ├── skeleton.tsx                # Loading skeleton
+    ├── badge.tsx                   # Badge/pill component
+    │
+    ├── ─── Data Display ────
+    ├── table.tsx                   # Data table
+    ├── calendar.tsx                # Date picker calendar
+    ├── chart.tsx                   # Chart components (Recharts)
+    ├── avatar.tsx                  # User avatar with fallback
+    ├── carousel.tsx                # Image/content carousel
+    │
+    ├── ─── Interactive ────
+    ├── accordion.tsx               # Expandable sections
+    ├── collapsible.tsx             # Collapsible content
+    ├── command.tsx                 # Command palette (⌘K)
+    ├── toggle.tsx                  # Toggle button
+    ├── toggle-group.tsx            # Toggle button group
+    │
+    └── ─── Utilities ────
+        ├── utils.ts                # Utility functions (cn, etc.)
+        └── use-mobile.ts           # Mobile detection hook
+
+System Components (Protected - Do Not Edit)
+└── components/figma/
+    └── ImageWithFallback.tsx       # Image component with error handling
+
+==============================================================================
+
+COMPONENT RELATIONSHIPS & DATA FLOW
+===================================
+
+App.tsx
+  ├── Uses: bottom-navigation, app-header
+  ├── Manages: Current page state, demon hours detection
+  └── Routes to: daily-page, calendar-page, demon-page, archive-page, profile-page
+
+app-header
+  ├── Opens: search-modal, filter-modal
+  └── Routes to: archive-page
+
+bottom-navigation
+  └── Switches between: 5 main pages
+
+daily-page / demon-page
+  ├── Uses: daily-banner, category-chips, swipeable-confession-card, venue-scope-toggle
+  └── Opens: compose-modal
+
+swipeable-confession-card
+  └── Contains: confession-card
+
+confession-card
+  └── Uses: voice-player, badge
+
+compose-modal
+  └── Uses: voice recording, waveform, category-chips, venue-scope-toggle
+
+calendar-page
+  ├── Uses: calendar (from ui), event-chip, pre-confession-card
+  └── Opens: compose-modal (pre-confession mode)
+
+profile-page
+  └── Uses: card, avatar, tabs, switch
+
+archive-page
+  └── Uses: confession-card, search functionality
+
+==============================================================================
+
+KEY FILES TO UNDERSTAND
+=======================
+
+1. START HERE:
+   - README.md                      # Project overview
+   - QUICK_START_CHECKLIST.md       # Setup guide
+   
+2. MAIN APP LOGIC:
+   - App.tsx                        # Core application
+   - globals.css                    # Design system
+   
+3. MOST COMPLEX COMPONENTS:
+   - compose-modal.tsx              # Voice recording, complex form
+   - swipeable-confession-card.tsx  # Swipe gestures
+   - confession-card.tsx            # Main content display
+   
+4. DESIGN SPECS:
+   - figma-prompt.md                # Original requirements
+   - guidelines/Guidelines.md       # Design rules
+
+==============================================================================
+
+FILE COUNT BY CATEGORY
+======================
+
+Documentation:           7 files
+Main App:                1 file (App.tsx)
+Styles:                  1 file (globals.css)
+Main Components:        14 files
+Page Components:         5 files
+Shadcn UI Components:   50 files
+System Components:       1 file (ImageWithFallback.tsx)
+───────────────────────────────
+TOTAL:                  79 files
+
+Lines of Code:        ~8,000+ LOC
+
+==============================================================================
+
+CURSOR IMPORT ORDER
+===================
+
+Recommended order to copy files into Cursor:
+
+1. ✅ Documentation files (README, etc.)
+2. ✅ globals.css (design system)
+3. ✅ All Shadcn UI components (components/ui/*)
+4. ✅ System components (components/figma/*)
+5. ✅ Utility components (daily-banner, streak-pill, etc.)
+6. ✅ Main components (confession-card, compose-modal, etc.)
+7. ✅ Page components (components/pages/*)
+8. ✅ App.tsx (last - depends on everything else)
+
+==============================================================================
+
+DEPENDENCIES MAP
+================
+
+App.tsx requires:
+  - All page components
+  - bottom-navigation
+  - app-header
+  - compose-modal
+  - search-modal
+  - filter-modal
+
+Most components require:
+  - lucide-react (icons)
+  - components/ui/* (Shadcn components)
+  - globals.css (styling)
+
+Voice features require:
+  - Browser MediaRecorder API
+  - Canvas API (for waveform)
+
+See DEPENDENCIES.md for complete npm package list.
+
+==============================================================================

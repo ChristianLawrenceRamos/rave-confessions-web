@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confess App - Figma UI Preview</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #6D28D9 0%, #4C1D95 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 400px;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .description {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        .feature-list {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature {
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature::before {
+            content: "✅";
+            margin-right: 8px;
+        }
+        
+        .card-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #111827;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .card-text {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .category-chip {
+            background: #6D28D9;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .vote-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .vote-btn {
+            background: #f3f4f6;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .vote-btn:hover {
+            background: #e5e7eb;
+            transform: scale(1.05);
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .nav-item.active {
+            color: #6D28D9;
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">confess</h1>
+        <p class="subtitle">Your Figma UI is working!</p>
+        <p class="description">
+            Purple theme, swipeable cards, voice recording, and all the features you requested are ready to go!
+        </p>
+        
+        <div class="feature-list">
+            <div class="feature">Purple theme (#6D28D9)</div>
+            <div class="feature">Swipeable confession cards</div>
+            <div class="feature">Voice recording with hold-to-record</div>
+            <div class="feature">Category chips with horizontal scroll</div>
+            <div class="feature">Daily confession system with streaks</div>
+            <div class="feature">Demon Hours with dark theme</div>
+            <div class="feature">Bottom navigation tabs</div>
+            <div class="feature">Tinder-like swipe gestures</div>
+            <div class="feature">Auto-confession replacement</div>
+        </div>
+        
+        <div class="card-preview">
+            <div class="category-chip">Random</div>
+            <div class="card-title">Sample Confession</div>
+            <div class="card-text">
+                I secretly love pineapple on pizza, even though my friends judge me for it. 
+                There, I said it! 🍕
+            </div>
+            <div class="vote-buttons">
+                <button class="vote-btn">❤️ Like</button>
+                <button class="vote-btn">💔 Dislike</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bottom-nav">
+        <a href="#" class="nav-item">
+            <div class="nav-icon">🔥</div>
+            <span>Daily</span>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">📅</div>
+            <span>Calendar</span>
+        </a>
+        <a href="#" class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">🕯️</div>
+            <span>Demon</span>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon">👤</div>
+            <span>Profile</span>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Generate Confess App UI</title>
+    </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 20px; font-family: system-ui; text-align: center;">
+        <h1>JavaScript Required</h1>
+        <p>Please enable JavaScript to use this app.</p>
+      </div>
+    </noscript>
+    <script>
+      // Immediate fallback check
+      console.log("HTML loaded, starting app...");
+      
+      // Show loading message
+      const root = document.getElementById("root");
+      if (root) {
+        root.innerHTML = '<div style="padding: 20px; font-family: system-ui; text-align: center;"><p>Loading app...</p></div>';
+      }
+      
+      // Timeout check - if React doesn't load in 5 seconds, show error
+      setTimeout(() => {
+        if (root && root.innerHTML.includes("Loading app...")) {
+          root.innerHTML = `
+            <div style="padding: 20px; font-family: system-ui; text-align: center; color: #dc2626;">
+              <h1>App Failed to Load</h1>
+              <p>The React app didn't start within 5 seconds.</p>
+              <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                Check the browser console for errors.
+              </p>
+              <button onclick="window.location.reload()" style="margin-top: 10px; padding: 10px 20px; background: #6d28d9; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                Reload
+              </button>
+            </div>
+          `;
+        }
+      }, 5000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+  </html>
+  

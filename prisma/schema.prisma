@@ -1,0 +1,125 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String             @id @default(cuid())
+  email            String             @unique
+  role             Role               @default(USER)
+  createdAt        DateTime           @default(now())
+  deviceHash       String?
+  moderationActions ModerationAction[]
+  votes            Vote[]
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+model Confession {
+  id              String             @id @default(cuid())
+  text            String
+  status          ConfessionStatus   @default(PENDING)
+  section         Section            @default(SWING)
+  votesA          Int                @default(0)
+  votesB          Int                @default(0)
+  totalVotes      Int                @default(0)
+  featuredViral   Boolean            @default(false)
+  featuredContent Boolean            @default(false)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  flags           Flag[]
+  votes           Vote[]
+  actions         ModerationAction[]
+
+  @@map("confessions")
+}
+
+enum Section {
+  SWING
+  LEFT
+  RIGHT
+}
+
+enum ConfessionStatus {
+  PENDING
+  LIVE
+  REMOVED
+}
+
+model Vote {
+  id            String      @id @default(cuid())
+  confessionId  String
+  confession    Confession  @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  choice        VoteChoice
+  createdAt     DateTime    @default(now())
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id])
+  deviceHash    String?
+
+  @@index([confessionId, userId])
+  @@index([confessionId, deviceHash])
+  @@map("votes")
+}
+
+enum VoteChoice {
+  A // LEFT (Not-So)
+  B // RIGHT (PLUR)
+}
+
+model Flag {
+  id            String      @id @default(cuid())
+  confessionId  String
+  confession    Confession  @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  source        FlagSource
+  reason        String?
+  createdAt     DateTime    @default(now())
+
+  @@map("flags")
+}
+
+enum FlagSource {
+  USER
+  MODERATOR
+}
+
+model ModerationAction {
+  id            String      @id @default(cuid())
+  confessionId  String
+  confession    Confession  @relation(fields: [confessionId], references: [id], onDelete: Cascade)
+  moderatorId   String
+  moderator     User        @relation(fields: [moderatorId], references: [id])
+  action        ModAction
+  note          String?
+  createdAt     DateTime    @default(now())
+
+  @@map("moderation_actions")
+}
+
+enum ModAction {
+  APPROVE
+  DECLINE
+  FLAG
+  FEATURE_VIRAL
+  FEATURE_CONTENT
+  OVERRIDE
+}
+
+model Setting {
+  key   String @id
+  value String
+
+  @@map("settings")
+}

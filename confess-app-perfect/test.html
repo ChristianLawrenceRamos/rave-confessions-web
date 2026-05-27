@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connection Test</title>
+  <style>
+    body {
+      font-family: system-ui;
+      padding: 20px;
+      background: #fafafa;
+    }
+    .test {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .success { border-left: 4px solid #16a34a; }
+    .error { border-left: 4px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>Connection Diagnostic Test</h1>
+  
+  <div class="test" id="js-test">
+    <strong>JavaScript:</strong> <span id="js-status">Testing...</span>
+  </div>
+  
+  <div class="test" id="react-test">
+    <strong>React:</strong> <span id="react-status">Testing...</span>
+  </div>
+  
+  <div class="test">
+    <strong>Current URL:</strong> <span id="url"></span>
+  </div>
+  
+  <div class="test">
+    <strong>User Agent:</strong> <span id="ua"></span>
+  </div>
+  
+  <div class="test">
+    <strong>Network IP:</strong> <span id="ip">10.0.0.104</span>
+  </div>
+  
+  <div class="test">
+    <strong>App URL:</strong> <a href="http://10.0.0.104:3000" id="app-link">http://10.0.0.104:3000</a>
+  </div>
+
+  <script>
+    // Test JavaScript
+    document.getElementById('js-status').textContent = '✅ Working';
+    document.getElementById('js-test').classList.add('success');
+    
+    // Test React loading
+    const script = document.createElement('script');
+    script.src = 'http://10.0.0.104:3000/src/main.tsx';
+    script.type = 'module';
+    script.onload = () => {
+      document.getElementById('react-status').textContent = '✅ Can load';
+      document.getElementById('react-test').classList.add('success');
+    };
+    script.onerror = () => {
+      document.getElementById('react-status').textContent = '❌ Cannot load';
+      document.getElementById('react-test').classList.add('error');
+    };
+    // Don't actually load it, just test the URL
+    fetch('http://10.0.0.104:3000/src/main.tsx')
+      .then(() => {
+        document.getElementById('react-status').textContent = '✅ Can fetch';
+        document.getElementById('react-test').classList.add('success');
+      })
+      .catch((e) => {
+        document.getElementById('react-status').textContent = '❌ Cannot fetch: ' + e.message;
+        document.getElementById('react-test').classList.add('error');
+      });
+    
+    document.getElementById('url').textContent = window.location.href;
+    document.getElementById('ua').textContent = navigator.userAgent;
+  </script>
+</body>
+</html>

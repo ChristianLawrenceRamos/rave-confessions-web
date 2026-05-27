@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Test</title>
+  <style>
+    body {
+      font-family: system-ui;
+      padding: 20px;
+      background: #fafafa;
+      color: #111;
+    }
+    .success {
+      background: #16a34a;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .error {
+      background: #dc2626;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background: #6d28d9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      margin: 10px 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Connection Test</h1>
+  
+  <div class="success">
+    ✅ HTML loaded successfully!
+  </div>
+  
+  <div id="js-test">
+    <strong>JavaScript:</strong> <span id="js-status">Testing...</span>
+  </div>
+  
+  <div id="react-test">
+    <strong>React Module:</strong> <span id="react-status">Testing...</span>
+  </div>
+  
+  <div>
+    <strong>Current URL:</strong> <span id="url"></span>
+  </div>
+  
+  <div>
+    <button onclick="testReact()">Test React Load</button>
+    <button onclick="testApp()">Test Main App</button>
+  </div>
+  
+  <div id="result"></div>
+
+  <script>
+    // Test basic JavaScript
+    document.getElementById('js-status').textContent = '✅ Working';
+    document.getElementById('js-status').style.color = '#16a34a';
+    document.getElementById('url').textContent = window.location.href;
+    
+    // Test React module loading
+    function testReact() {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = '<p>Loading React module...</p>';
+      
+      import('http://10.0.0.104:3000/src/main.tsx')
+        .then(() => {
+          resultDiv.innerHTML = '<div class="success">✅ React module loaded!</div>';
+        })
+        .catch((error) => {
+          resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}<br>Check console for details.</div>`;
+          console.error('React load error:', error);
+        });
+    }
+    
+    // Test main app
+    function testApp() {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = '<p>Loading App...</p>';
+      
+      fetch('http://10.0.0.104:3000/src/App.tsx')
+        .then(response => {
+          if (response.ok) {
+            resultDiv.innerHTML = '<div class="success">✅ App.tsx accessible</div>';
+          } else {
+            resultDiv.innerHTML = `<div class="error">❌ App.tsx not accessible: ${response.status}</div>`;
+          }
+        })
+        .catch((error) => {
+          resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+          console.error('Fetch error:', error);
+        });
+    }
+    
+    // Auto-test React status
+    fetch('http://10.0.0.104:3000/src/main.tsx')
+      .then(response => {
+        if (response.ok) {
+          document.getElementById('react-status').textContent = '✅ Module accessible';
+          document.getElementById('react-status').style.color = '#16a34a';
+        } else {
+          document.getElementById('react-status').textContent = '❌ Module not accessible';
+          document.getElementById('react-status').style.color = '#dc2626';
+        }
+      })
+      .catch((error) => {
+        document.getElementById('react-status').textContent = '❌ Network error';
+        document.getElementById('react-status').style.color = '#dc2626';
+      });
+  </script>
+</body>
+</html>

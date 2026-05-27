@@ -1,0 +1,126 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Inter Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Base Styles */
+* {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom CSS Variables for Design Tokens */
+:root {
+  --bg: 240 9% 98%;           /* #FAFAFB */
+  --surface: 0 0% 100%;       /* #FFFFFF */
+  --stroke: 220 13% 91%;      /* #E5E7EB */
+  --text-primary: 222 47% 11%;/* #111827 */
+  --text-secondary: 220 9% 46%;/* #6B7280 */
+  --text-tertiary: 215 13% 65%;/* #9CA3AF */
+  --brand: 269 69% 33%;       /* #6D28D9 */
+  --success: 142 71% 29%;     /* #16A34A */
+  --danger: 0 72% 51%;        /* #DC2626 */
+  --warning: 38 92% 50%;      /* #F59E0B */
+}
+
+/* Demon Hours Theme */
+.demon-theme {
+  background: linear-gradient(180deg, #0B0217 0%, #000000 100%);
+  color: hsl(var(--text-tertiary));
+}
+
+/* Custom Component Styles */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.card-shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.card-shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Waveform Animation */
+.waveform-bar {
+  animation: waveform 1.5s ease-in-out infinite;
+}
+
+.waveform-bar:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.waveform-bar:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.waveform-bar:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.waveform-bar:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes waveform {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 16px;
+  }
+}
+
+/* Swipe Card Animations */
+.swipe-card {
+  transition: transform 0.3s ease-out;
+}
+
+.swipe-card.swiping {
+  transition: none;
+}
+
+/* Safe Area Handling */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus Styles */
+.focus-visible:focus {
+  outline: 2px solid hsl(var(--brand));
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
